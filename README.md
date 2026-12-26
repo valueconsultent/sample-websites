@@ -1,6 +1,17 @@
 # Website design samples by Value Consultant Enterprise
 
-One working example for each of 17 roles. See them all at **https://valueconsultent.github.io/sample-websites/**
+Real projects first, then one working example for each of 17 roles. See them all at **https://valueconsultent.github.io/sample-websites/**
+
+## Real projects
+
+Shown with permission. Their websites live in their own repositories; this one holds only the project page and pictures. Never show bank details, close pictures of children or names of people on photos.
+
+| Project | Page | Site |
+|---|---|---|
+| The Gospel Faith Mission International, House of Praise, Ikeja, Lagos | [`work/house-of-praise`](work/house-of-praise/) | [Open](https://gofamint-hop-website.vercel.app/) |
+| SYPAS Consulting, Lagos | [`work/sypas-consulting`](work/sypas-consulting/) | In review with the client. Add the link after launch |
+
+## Samples
 
 | | Role | Folder | Live page |
 |---|---|---|---|
@@ -41,11 +52,11 @@ The Netflix dashboard and report are our own analysis and are not affiliated wit
 
 ## About the samples
 
-The businesses are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
+The businesses in the numbered folders, `ember-and-rice`, `wren-and-coil` and `brightnail` are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
 
 ## Changing the name or contact details
 
-They appear in `index.html`, `guides/index.html`, `404.html` and the three pages in `work/`. Search for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
+They appear in `index.html`, `guides/index.html`, `404.html` and the pages in `work/`. Search for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
 
 ## Publishing
 
@@ -53,4 +64,4 @@ The live site is published from the `gh-pages` branch. When a page is added or r
 
 ## Shared design
 
-The front page, `guides`, `work` and `404.html` share `site/site.css` and `site/site.js`. `work/` holds the project pages for the three featured samples, styled by `site/project.css`. The Familjen Grotesk font is served from `site/fonts` under the SIL Open Font License. When the front page changes, retake `previews/share.jpg` (1200 by 630), the picture shown when the link is shared.
+The front page, `guides`, `work` and `404.html` share `site/site.css` and `site/site.js`. `work/` holds the project pages for the real projects and the three featured samples, styled by `site/project.css`. The Familjen Grotesk font is served from `site/fonts` under the SIL Open Font License. When the front page changes, retake `previews/share.jpg` (1200 by 630), the picture shown when the link is shared.
