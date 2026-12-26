@@ -9,6 +9,7 @@ Shown with permission. Their websites live in their own repositories; this one h
 | Project | Page | Site |
 |---|---|---|
 | The Gospel Faith Mission International, House of Praise, Ikeja, Lagos | [`work/house-of-praise`](work/house-of-praise/) | [Open](https://gofamint-hop-website.vercel.app/) |
+| SYPAS Consulting, Lagos | [`work/sypas-consulting`](work/sypas-consulting/) | In review with the client. Add the link after launch |
 
 ## Samples
 
