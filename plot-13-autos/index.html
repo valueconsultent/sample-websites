@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plot 13 Autos showroom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Concept design for an online car showroom. Sample cars, photos and prices.">
+<meta property="og:title" content="Plot 13 Autos showroom">
+<meta property="og:description" content="Concept design. Walk the lot, look round each car and ask on WhatsApp. Sample cars and prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valueconsultent.github.io/sample-websites/plot-13-autos/">
+<meta property="og:image" content="https://valueconsultent.github.io/sample-websites/plot-13-autos/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2374101f'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E13%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the cars</a>
+<p class="ribbon">Concept design by Value Consultant Enterprise. Not a live shop: cars, prices and details are samples.</p>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="Plot 13 Autos, home">Plot <b>13</b> <span>Autos</span></a>
+  <nav aria-label="Main">
+    <a href="#lot">The lot</a><a href="#arriving">Arriving</a><a href="#buying">How to buy</a><a href="#find">Find me a car</a>
+  </nav>
+  <a class="btn small" href="#visit">Visit us</a>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="home-view">
+  <section class="hero" id="home" aria-labelledby="h1">
+    <div class="scene">
+      <picture><source media="(max-width:820px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Black Mercedes-AMG G 63 with a Plot 13 number plate on wet tarmac, snowy mountains behind" fetchpriority="high"></picture>
+      <h1 id="h1"><span>Plot</span> <span class="n">13</span><span class="vh"> Autos</span></h1>
+      <picture class="fg"><source media="(max-width:820px)" srcset="img/hero-m-fg.webp"><img src="img/hero-fg.webp" alt=""></picture>
+      <div class="night"></div>
+      <i class="lamp l"></i><i class="lamp r"></i>
+    </div>
+    <div class="pitch">
+      <p class="lead">Walk the lot from wherever you are.</p>
+      <p>Imported cars, each on its own numbered plot. Look round it, see the price, then come and drive it.</p>
+      <p class="row"><a class="btn light" href="#lot">Walk the lot</a><a class="btn line" href="#plot-13">See this G 63</a></p>
+    </div>
+    <button class="switch" id="lights" type="button" role="switch" aria-checked="true"><i></i><span>Lights on</span></button>
+  </section>
+
+  <section class="lot" id="lot" aria-labelledby="lot-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="lot-h">Thirteen plots. Pick yours.</h2>
+        <p id="count" role="status"></p>
+      </div>
+      <form class="filters" id="filters">
+        <fieldset><legend class="vh">Body type</legend>
+          <label><input type="radio" name="type" id="t-all" value="" checked><span>All</span></label>
+          <label><input type="radio" name="type" id="t-suv" value="SUV"><span>SUV</span></label>
+          <label><input type="radio" name="type" id="t-sal" value="Saloon"><span>Saloon</span></label>
+          <label><input type="radio" name="type" id="t-cou" value="Coupe"><span>Coupe</span></label>
+        </fieldset>
+        <label class="sel"><span>Make</span><select id="f-make"><option value="">Any make</option></select></label>
+        <label class="sel"><span>Budget</span><select id="f-budget"><option value="">Any price</option><option value="40">Up to ₦40 million</option><option value="80">Up to ₦80 million</option><option value="150">Up to ₦150 million</option></select></label>
+        <label class="sel"><span>Status</span><select id="f-status"><option value="">Everything</option><option value="available">On the lot now</option><option value="arriving">Arriving soon</option><option value="sold">Sold</option></select></label>
+      </form>
+      <ul class="bays" id="bays"></ul>
+      <div class="none" id="none" hidden><p>No car on the lot fits that yet.</p><p class="row"><button class="btn light" type="button" id="clear">Show every plot</button><a class="btn line" href="#find">Ask us to find one</a></p></div>
+    </div>
+  </section>
+
+  <section class="round" aria-labelledby="round-h">
+    <div class="wrap two">
+      <div id="round-view"></div>
+      <div>
+        <h2 id="round-h">Walk round it before you drive down.</h2>
+        <p>Drag the car, or use the slider. This is the GLE on Plot 6: front, sides and back, photographed the way you would look at it on the lot.</p>
+        <p>Every car on the lot can be photographed this way, so what you see here is what is parked there.</p>
+        <p class="row"><a class="btn" href="#plot-6">Open Plot 6</a><a class="link" href="#plot-5">Sit inside the Range Rover on Plot 5</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sea" id="arriving" aria-labelledby="sea-h">
+    <img src="img/ship-0.webp" alt="A ship from above, its deck lined with cars" loading="lazy">
+    <div class="wrap">
+      <h2 id="sea-h">Still at sea. Already yours, if you say so.</h2>
+      <p>Reserve a car before it lands, and it goes straight to its plot with your name on it.</p>
+      <ul class="berths" id="berths"></ul>
+    </div>
+  </section>
+
+  <section class="buy" id="buying" aria-labelledby="buy-h">
+    <div class="wrap">
+      <h2 id="buy-h">See it first. Pay the balance after.</h2>
+      <ol>
+        <li><h3>Choose</h3><p>Look round the car here and ask anything on WhatsApp.</p></li>
+        <li><h3>Inspect</h3><p>Pick a day, come to the lot and bring your own mechanic.</p></li>
+        <li><h3>Reserve</h3><p>A refundable deposit takes the car off sale while you decide.</p></li>
+        <li><h3>Pay</h3><p>Settle the balance by bank transfer to the business account.</p></li>
+        <li><h3>Drive</h3><p>Leave with the keys, the customs papers and a receipt.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="find" id="find" aria-labelledby="find-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="find-h">Plot 12 is empty. Tell us what to park there.</h2>
+        <p>Name the car and the budget. We look for it overseas and send you what we find before anything is shipped.</p>
+        <div class="empty" aria-hidden="true"><b>12</b></div>
+      </div>
+      <form id="findform">
+        <div class="grid">
+          <label>Make and model<input id="w-car" value="Toyota Highlander" autocomplete="off"></label>
+          <label>Oldest year you would take<select id="w-year"><option>2023</option><option>2021</option><option selected>2019</option><option>2017</option><option>2015</option></select></label>
+          <label>Budget<select id="w-budget"><option>Up to ₦25 million</option><option selected>₦25 to ₦50 million</option><option>₦50 to ₦100 million</option><option>Above ₦100 million</option></select></label>
+          <label>Your name<input id="w-name" autocomplete="name"></label>
+        </div>
+        <p class="lab" id="w-lab">Your message</p>
+        <p class="bubble" id="w-msg" aria-labelledby="w-lab"></p>
+        <p class="row"><a class="btn" id="w-send" target="_blank" rel="noopener" href="https://wa.me/">Open in WhatsApp</a><button class="btn ghost" type="button" id="w-copy">Copy message</button></p>
+        <p class="note">On the finished site this goes straight to the dealer. In this demo, WhatsApp asks you who to send it to.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div id="car-view" hidden></div>
+<div id="dealer-view" hidden></div>
+</main>
+
+<footer id="visit">
+  <div class="wrap">
+    <div><p class="logo big">Plot <b>13</b> <span>Autos</span></p><p>The website is open all night. The lot is where you get the keys.</p></div>
+    <dl><dt>Address and map</dt><dd>Waiting for the dealer</dd><dt>WhatsApp and phone</dt><dd>Waiting for the dealer</dd><dt>Opening hours</dt><dd>Waiting for the dealer</dd></dl>
+    <div><p><a href="#dealer">Open the dealer’s view</a></p><p class="note">Change a price or mark a car sold, and watch the lot update. On the finished site this sits behind a login.</p></div>
+  </div>
+  <p class="wrap credit">Concept design by Value Consultant Enterprise, 2026. Stand-in photos from Pexels and Unsplash, with Plot 13 number plates added. Car makers’ names belong to their owners.</p>
+</footer>
+
+<div class="tray" id="tray" hidden><p id="tray-t"></p><button class="btn light" type="button" id="tray-ask">Ask about them</button><button class="x" type="button" id="tray-clear" aria-label="Clear saved cars">Clear</button></div>
+
+<dialog id="ask" aria-labelledby="ask-h">
+  <button class="close" type="button" id="ask-close" aria-label="Close">×</button>
+  <h2 id="ask-h">Ask about this car</h2>
+  <p id="ask-sub"></p>
+  <fieldset class="seg" id="ask-modes"><legend class="vh">What would you like to do?</legend>
+    <label><input type="radio" name="mode" id="m-ask" value="ask" checked><span>Ask</span></label>
+    <label><input type="radio" name="mode" id="m-see" value="see"><span>Inspect</span></label>
+    <label><input type="radio" name="mode" id="m-hold" value="hold"><span>Reserve</span></label>
+  </fieldset>
+  <div class="grid">
+    <label>Your name<input id="a-name" autocomplete="name"></label>
+    <label class="when">Day<input id="a-day" type="date"></label>
+    <label class="when">Time<select id="a-time"><option>10:00 AM</option><option>12:00 noon</option><option>2:00 PM</option><option>4:00 PM</option></select></label>
+  </div>
+  <p class="hold" id="a-hold"></p>
+  <p class="lab" id="a-lab">Your message</p>
+  <p class="bubble" id="a-msg" aria-labelledby="a-lab"></p>
+  <p class="row"><a class="btn" id="a-send" target="_blank" rel="noopener" href="https://wa.me/">Open in WhatsApp</a><button class="btn ghost" type="button" id="a-copy">Copy message</button></p>
+  <p class="note">Demo: WhatsApp asks you who to send it to. No payment is taken here.</p>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<script src="cars.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

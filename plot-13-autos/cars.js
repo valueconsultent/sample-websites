@@ -1,0 +1,28 @@
+// The lot. One entry per plot. Every car, price and detail here is a sample until the dealer supplies real stock.
+// pics: how many photos (img/<id>-0.webp ...); walk: how many of them, from the first, go round the car in order.
+const CARS = [
+  { plot: 1, id: 'lc', make: 'Toyota', name: 'Land Cruiser V8', year: 2018, type: 'SUV', price: 95000000, km: 61000, engine: '4.6 L V8 petrol', drive: 'Four-wheel drive', seats: 8, colour: 'Dark cherry', inside: 'Beige leather', from: 'United Arab Emirates', status: 'available',
+    line: 'Room for eight, and nothing on the road to argue with it.', flaw: 'Light scuff on the rear bumper step', labels: ['Front left', 'Front', 'Side on', 'Back'], pics: 4, walk: 0 },
+  { plot: 2, id: 'nx', make: 'Lexus', name: 'NX 350', year: 2022, type: 'SUV', price: 72000000, km: 28000, engine: '2.4 L turbo petrol', drive: 'All-wheel drive', seats: 5, colour: 'Bright blue', inside: 'Black leather', from: 'United States', status: 'available',
+    line: 'The newest shape, in the one colour nobody else on your street has.', flaw: 'Small stone chip on the bonnet edge', labels: ['Front left', 'Left side', 'Back', 'Back right', 'Front right', 'On the road'], pics: 6, walk: 5 },
+  { plot: 3, id: 'x5', make: 'BMW', name: 'X5 M Sport', year: 2017, type: 'SUV', price: 42000000, km: 74000, engine: '3.0 L turbo petrol', drive: 'All-wheel drive', seats: 5, colour: 'White', inside: 'Cream leather', from: 'Germany', status: 'available',
+    line: 'White outside, cream inside, with a roof that opens to the sky.', flaw: 'Light wear on the driver’s seat edge', labels: ['Front', 'Front right', 'Right side', 'Back right', 'Back', 'Back seats'], pics: 6, walk: 5 },
+  { plot: 4, id: 'camry', make: 'Toyota', name: 'Camry XSE', year: 2021, type: 'Saloon', price: 36000000, km: 39000, engine: '2.5 L petrol', drive: 'Front-wheel drive', seats: 5, colour: 'Red', inside: 'Black leather', from: 'United States', status: 'available',
+    line: 'Easy on fuel, easy to maintain, hard to walk past.', flaw: 'One alloy wheel lightly kerbed', labels: ['Front', 'Back'], pics: 2, walk: 0 },
+  { plot: 5, id: 'rrs', make: 'Range Rover', name: 'Sport', year: 2013, type: 'SUV', price: 24000000, km: 98000, engine: '5.0 L V8 petrol', drive: 'Four-wheel drive', seats: 5, colour: 'Black', inside: 'Black leather', from: 'Germany', status: 'available',
+    line: 'Black on black on black. Open the doors and sit in it from here.', flaw: 'Fine swirl marks in the paint, visible in direct sun', labels: ['Front', 'Front left', 'Left side', 'Back left', 'Back right', 'Front right', 'Doors open', 'Dashboard', 'Driver’s view', 'Front seats', 'Wheel', 'Tail lamp'], pics: 12, walk: 6 },
+  { plot: 6, id: 'gle', make: 'Mercedes-Benz', name: 'GLE 300 d', year: 2020, type: 'SUV', price: 78000000, km: 45000, engine: '2.0 L turbo diesel', drive: 'All-wheel drive', seats: 5, colour: 'Midnight blue', inside: 'Black leather', from: 'Germany', status: 'available',
+    line: 'The family Mercedes that still looks like it means business.', flaw: 'Faint scratch on the right rear door', labels: ['Front', 'Front left', 'Left side', 'Back', 'Back right', 'Right side'], pics: 6, walk: 6 },
+  { plot: 7, id: 'lx', make: 'Lexus', name: 'LX 570', year: 2020, type: 'SUV', price: 145000000, km: 33000, engine: '5.7 L V8 petrol', drive: 'Four-wheel drive', seats: 7, colour: 'Pearl white', inside: 'Tan leather', from: 'United Arab Emirates', status: 'available',
+    line: 'The one that arrives before you do.', flaw: 'None found in the sample check', labels: ['Front right'], pics: 1, walk: 0 },
+  { plot: 8, id: 'lc500', make: 'Lexus', name: 'LC 500', year: 2018, type: 'Coupe', price: 88000000, km: 41000, engine: '5.0 L V8 petrol', drive: 'Rear-wheel drive', seats: 4, colour: 'Graphite', inside: 'Red leather', from: 'United States', status: 'available',
+    line: 'Built for the evening drive you do not need to take.', flaw: 'Small mark on the front lip', labels: ['Front'], pics: 1, walk: 0 },
+  { plot: 9, id: 'glec', make: 'Mercedes-AMG', name: 'GLE 63 S Coupe', year: 2022, type: 'Coupe', price: 185000000, km: 19000, engine: '4.0 L twin-turbo V8 petrol', drive: 'All-wheel drive', seats: 5, colour: 'Diamond white', inside: 'Red and black leather', from: 'Australia', status: 'arriving', eta: 'February 2027',
+    line: 'Loaded, sealed and on its way.', flaw: 'To be checked again when it lands', labels: ['At the container yard', 'Front wheel and brakes'], pics: 2, walk: 0 },
+  { plot: 10, id: 'runner', make: 'Toyota', name: '4Runner TRD Pro', year: 2020, type: 'SUV', price: 68000000, km: 47000, engine: '4.0 L V6 petrol', drive: 'Four-wheel drive', seats: 5, colour: 'Army grey', inside: 'Black leather', from: 'United States', status: 'arriving', eta: 'March 2027',
+    line: 'For the places where the tar finishes.', flaw: 'To be checked again when it lands', labels: ['Front'], pics: 1, walk: 0 },
+  { plot: 11, id: 'x5m', make: 'BMW', name: 'X5 xDrive40i', year: 2021, type: 'SUV', price: 82000000, km: 36000, engine: '3.0 L turbo petrol', drive: 'All-wheel drive', seats: 5, colour: 'Burgundy', inside: 'Black leather', from: 'United States', status: 'sold',
+    line: 'Gone. We can look for another one like it.', flaw: 'Sold as seen', labels: ['Front left'], pics: 1, walk: 0 },
+  { plot: 13, id: 'g63', make: 'Mercedes-AMG', name: 'G 63', year: 2021, type: 'SUV', price: 310000000, km: 22000, engine: '4.0 L twin-turbo V8 petrol', drive: 'Four-wheel drive', seats: 5, colour: 'Obsidian black', inside: 'Black leather', from: 'Germany', status: 'available',
+    line: 'The best car on the lot always gets Plot 13.', flaw: 'None found in the sample check', labels: ['Front right', 'Front left'], pics: 2, walk: 0 }
+];
