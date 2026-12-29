@@ -6,6 +6,7 @@ Forms that new clients fill in on their phone before their website is designed.
 |---|---|---|
 | Accounting consultancy | [`accounting`](accounting/) | [`questions.js`](accounting/questions.js) |
 | Raw foods store | [`raw-foods`](raw-foods/) | [`questions.js`](raw-foods/questions.js) |
+| Plot 13 Autos (car dealer) | [`plot-13-autos`](plot-13-autos/) | [`questions.js`](plot-13-autos/questions.js) |
 
 `brief.js` and `brief.css` are shared. To add a client, copy a folder, change the wording in `index.html` and edit `questions.js`. Give it a new `id`. Keep the `business` and `email` questions, which name the email and set who a reply goes to.
 
