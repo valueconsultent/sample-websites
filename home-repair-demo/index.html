@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brightnail home repair</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Taps, doors, shelves, lights and all the small jobs, at a fixed price.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brightnail home repair">
+<meta property="og:description" content="Taps, doors, shelves, lights and all the small jobs, at a fixed price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#fbd24c;--ink:#17181a;--red:#d8431f;--soft:#5b5e63;--line:#dfe0e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.2vw,86px)}h2{font-size:clamp(34px,4.3vw,58px)}h3{margin:0;font-size:19px;font-weight:700;line-height:1.3}p{margin:0}a{color:inherit}img{display:block;width:100%;object-fit:cover}
+.w{max-width:1320px;margin:auto;padding-inline:max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:700 17px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#3b3d41}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.note{background:var(--ink);color:#e3e3e3;text-align:center;font-size:13px;padding:6px 16px}
+.hero{position:relative;background:var(--sun);min-height:min(800px,calc(100vh - 33px));display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;right:-9%;bottom:0;width:auto;max-width:none;height:min(91%,50vw);-webkit-mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(#0000,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%) intersect,linear-gradient(#0000,#000 16%)}
+.hero>*:not(img){position:relative;width:100%}
+header{margin-block:0!important;display:flex;align-items:center;gap:32px;padding-block:22px}.logo{font-weight:800;font-size:25px;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:30px}nav a{white-space:nowrap;text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .tel{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;padding:10px 0}
+.lead{margin-block:auto!important;padding-block:32px 72px}.lead h1{max-width:9.5ch}.lead p{font-size:20px;line-height:1.45;max-width:31ch;margin:24px 0 32px;font-weight:500}
+.jobs{padding-block:clamp(64px,9vw,120px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:38px}.top p{max-width:42ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(14px,1.8vw,26px)}
+.j{cursor:pointer;display:block;position:relative}.pic{overflow:hidden;border-radius:10px;position:relative}.pic img{aspect-ratio:4/3.4;transition:transform .5s}.j:hover img{transform:scale(1.04)}
+.j input{position:absolute;z-index:1;bottom:12px;right:12px;appearance:none;width:40px;height:40px;margin:0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v10M7 12h10' stroke='%2317181a' stroke-width='2.4'/%3E%3C/svg%3E");box-shadow:0 2px 8px #0003;cursor:pointer}
+.j input:checked{background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9' fill='none' stroke='%2317181a' stroke-width='2.6'/%3E%3C/svg%3E")}
+.j:has(input:checked) .pic{box-shadow:0 0 0 4px var(--sun)}
+.r{display:flex;justify-content:space-between;gap:12px;margin-top:15px}.r b{font-size:19px}.j p{color:var(--soft);font-size:16px;line-height:1.45;margin-top:2px}
+.how{background:var(--ink);color:#fff}.how .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);max-width:1600px;margin:auto}
+.how img{height:100%;max-height:760px;min-height:420px}.how .t{padding:clamp(48px,7vw,104px) max(4vw,18px) clamp(48px,7vw,104px) clamp(18px,6vw,96px);align-self:center}
+.how ol{list-style:none;margin:36px 0 0;padding:0}.how li{padding:20px 0;border-top:1px solid #ffffff38;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 28px}.how li p{color:#cfd0d3}
+.area .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(26px,4vw,64px);padding-block:clamp(56px,7vw,96px)}.area h3{font-size:23px;letter-spacing:-.02em;margin-bottom:8px}.area p{color:var(--soft)}
+.ask{background:var(--sun);position:relative}.ask>img{position:absolute;left:0;bottom:0;width:54%;height:100%;object-position:42% 20%;-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
+.ask .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:clamp(48px,6vw,88px)}
+form{grid-column:2;background:#fff;border-radius:14px;padding:clamp(22px,3.4vw,46px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}form>*{grid-column:1/-1}form .h{grid-column:auto}
+.big{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-block:6px 16px;border-bottom:1px solid var(--line)}.big b{font-size:52px;line-height:.9;letter-spacing:-.04em;font-weight:800;flex:none}.big span{text-align:right;color:var(--soft)}
+label{font-weight:600}form label{font-size:15px}form input,select,textarea{display:block;width:100%;min-height:50px;margin-top:4px;border:1px solid #a9acb2;border-radius:8px;padding:12px 13px;font:16px "Schibsted Grotesk",sans-serif;background:#fff;color:var(--ink)}
+[role=status]:empty{display:none}[role=status]{font-weight:600}
+footer{background:var(--ink);color:#c4c5c8}footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding-block:32px;font-size:15px}
+.bar{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);width:min(460px,calc(100vw - 28px));justify-content:space-between;box-shadow:0 8px 30px #0006;visibility:hidden}.bar.on{visibility:visible}
+@media(max-width:1000px){nav{display:none}.hero{min-height:66vw}.lead{padding-block:10px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav{display:none}.hero{min-height:0}.hero>img{position:static;order:3;width:100%;height:92vw;object-position:76% 0;margin-top:-26px;-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}.lead{padding-block:18px 0;z-index:1}.lead p{font-size:18px;margin:18px 0 24px}.how .g,.area .w,.ask .w{grid-template-columns:minmax(0,1fr)}.how img{height:340px;min-height:0}.how li{grid-template-columns:minmax(0,1fr)}.ask>img{position:static;width:100%;height:78vw;object-position:46% 0;-webkit-mask:none;mask:none}.ask .w{padding-top:0;margin-top:-30px}form{grid-column:1}.grid{gap:28px 14px}.j h3,.r b{font-size:17px}.j p{font-size:15px}.r{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Website design sample. Brightnail is a made-up business.</div>
+<section class="hero" id="top"><img src="img/hero.jpg" alt="Handyman in work overalls checking a cordless drill"><header class="w"><a class="logo" href="#top">Brightnail</a><nav aria-label="Main"><a href="#jobs">Jobs and prices</a><a href="#how">How it works</a><a href="#area">Area and hours</a></nav><a class="tel" href="#ask">Ask for a visit</a></header>
+<div class="w lead"><h1>The small jobs, finally done</h1><p>Taps, doors, shelves and lights. Fixed prices, and one visit for the whole list.</p><a class="btn" href="#jobs">Price my list</a></div></section>
+<main>
+<section class="jobs" id="jobs"><div class="w"><div class="top"><h2>What needs fixing?</h2><p>Pick everything on your list. We add it up and fit it into as few visits as we can.</p></div><div class="grid" id="grid"></div></div></section>
+<section class="how" id="how"><div class="g"><img src="img/hands.jpg" alt="Hands holding a cordless drill against a work apron" loading="lazy"><div class="t"><h2>No surprises on the bill</h2><ol><li><h3>Send two photos</h3><p>We reply the same working day with a fixed price and a two-hour arrival window.</p></li><li><h3>We do the work</h3><p>Dust sheets go down first. Common screws, washers and sealant are included.</p></li><li><h3>Check it, then pay</h3><p>Try the tap, swing the door. Pay by card or bank transfer once you are happy.</p></li></ol></div></div></section>
+<section class="area" id="area"><div class="w"><div><h3>Where we work</h3><p>Eastfield, Marlow, Pinebrook and Harrow Hill. Outside those, just ask.</p></div><div><h3>When we work</h3><p>Monday to Friday, 8 am to 5 pm. Saturday, 8 am to noon.</p></div><div><h3>What we leave to others</h3><p>Gas lines, main electrical panels and full roofs need a licensed specialist.</p></div></div></section>
+<section class="ask" id="ask"><img src="img/contact.jpg" alt="Smiling handyman with a toolbox and wrenches" loading="lazy"><div class="w"><form id="form"><h2>Ask for a visit</h2><div class="big"><b id="cost"></b><span id="mins"></span></div><label class="h">Name<input id="name" autocomplete="name" required></label><label class="h">Town<input id="town" autocomplete="address-level2" required></label><label>Best time<select id="slot"><option>Weekday morning<option>Weekday afternoon<option>Saturday morning</select></label><label>Anything we should know?<textarea id="more" rows="3" placeholder="The tap drips only when it is hot"></textarea></label><button class="btn">Send my list</button><p role="status" id="sent"></p></form></div></section>
+</main>
+<footer><div class="w"><span>Brightnail home repair</span><span>Design sample. The business and prices are made up. Photos from Pexels.</span></div></footer>
+<a class="btn bar" id="bar" href="#ask"><span id="bn"></span><span id="bc"></span></a>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---------- jobs: name, detail, price, minutes, photo, crop ----------
+const J=[['Dripping tap','New washer or cartridge, valve checked',75,45,'tap','40% 50%'],['Sticking door','Hinges reset, door planed and rehung',70,60,'door','50% 50%'],['Drafty window','New seal and sash adjustment',65,50,'window','60% 50%'],['Light fitting swap','One ceiling light on existing wiring',80,45,'light','50% 25%'],['Shelves put up','Proper wall anchors, up to three shelves',85,75,'shelf','60% 45%'],['Flat-pack assembly','One item built, boxes taken away',60,60,'flatpack','70% 50%'],['Wall patch and paint','Holes filled, sanded and touched up',90,120,'wall','50% 40%'],['Pictures and mirrors','Up to six pieces, levelled and fixed',50,40,'picture','50% 45%']];
+let on=[];const len=m=>[m>=60?`${m/60|0} hr`:'',m%60?`${m%60} min`:''].filter(Boolean).join(' ');
+$('grid').innerHTML=J.map((j,i)=>`<label class="j"><div class="pic"><input type="checkbox" value="${i}" aria-label="${j[0]}, $${j[2]}"><img src="img/${j[4]}.jpg" alt="" loading="lazy" style="object-position:${j[5]}"></div><div class="r"><h3>${j[0]}</h3><b>$${j[2]}</b></div><p>${j[1]}</p></label>`).join('');
+let atForm=false;
+const draw=()=>{const c=on.reduce((a,i)=>a+J[i][2],0),m=on.reduce((a,i)=>a+J[i][3],0),n=`${on.length} job${on.length===1?'':'s'}`;
+$('grid').querySelectorAll('input').forEach((x,i)=>x.checked=on.includes(i));
+$('cost').textContent=$('bc').textContent='$'+c;$('mins').textContent=on.length?`${n}, about ${len(m)}`:'No jobs picked yet';$('bn').textContent=`Ask for a visit, ${n}`;$('bar').classList.toggle('on',on.length>0&&!atForm)};
+$('grid').onchange=e=>{const i=+e.target.value;on=e.target.checked?[...on,i]:on.filter(x=>x!==i);draw()};
+const barObs=new IntersectionObserver(([x])=>{atForm=x.isIntersecting;draw()});barObs.observe($('ask'));
+$('form').onsubmit=e=>{e.preventDefault();e.target.reset();$('sent').textContent='This is a design sample, so nothing was sent. On a live site the business gets this request by email.'};
+const F=['name','town','slot','more'],H=window.claude?.hot,start=d=>{if(d?.on){on=d.on;d.f.forEach((v,i)=>$(F[i]).value=v)}draw()};
+H?.snapshot?.(()=>({on,f:F.map(i=>$(i).value)}));H?.ready?H.ready(start):start(H?.data);
+}
+</script>
+</body></html>
