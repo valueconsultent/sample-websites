@@ -1,0 +1,16 @@
+/* Privacy, cookies, terms and refunds. One reading column, with the page's own contents beside it. */
+.lg{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,46rem);gap:40px clamp(32px,8vw,136px);padding-block:clamp(44px,5.4vw,84px) var(--sec);align-items:start}
+.lg>header{grid-column:1/-1}.lg h1{font-size:clamp(44px,5.6vw,84px)}.lg header .lead{margin-top:20px;max-width:44ch}.lg header p+p{margin-top:12px;color:var(--soft)}
+.toc{position:sticky;top:104px;border-top:2px solid var(--ink);padding-top:10px}.toc a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}.toc a:hover{text-decoration:underline;color:var(--hot)}
+.txt section+section{margin-top:clamp(44px,4.6vw,68px)}.txt h2{font-size:clamp(28px,2.5vw,38px);letter-spacing:-.03em;line-height:1.1}.txt h3{font-size:21px;letter-spacing:-.015em;line-height:1.3;margin-top:26px}.txt p,.txt ul{margin-top:14px}.txt h3+p{margin-top:6px}.txt a{font-weight:500}.txt a:hover{color:var(--hot)}
+.txt ul:not(.st){list-style:disc;padding-left:1.2em}.txt li+li{margin-top:8px}.txt li::marker{color:var(--hot)}
+.short{background:var(--wash);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,36px)}
+.tb{margin-top:22px;overflow-x:auto}.tb table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}.tb th,.tb td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid #1c141540}.tb thead th{border-top:2px solid var(--ink);padding-block:10px;font-weight:600}.tb tbody th{font-weight:600}.tb td:last-child,.tb th:last-child{padding-right:0}.tb code{font-size:15px;overflow-wrap:anywhere}
+/* refund stages: how much of the price comes back */
+.st{margin-top:28px!important}.st li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:6px 32px;border-top:2px solid var(--ink);padding:20px 0 30px;margin:0!important}.st h3{margin:0}.st b{font-size:clamp(25px,2.2vw,32px);letter-spacing:-.03em;line-height:1.1;display:block}.st p{margin-top:8px}
+/* what this browser is holding right now */
+.now{border:2px solid var(--ink);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,36px);margin-top:28px}.now h3{margin:0}.now li{overflow-wrap:anywhere}.now .btn{margin-top:20px}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}.toc{position:static;padding-bottom:6px;border-bottom:1px solid var(--line)}.st li{grid-template-columns:minmax(0,1fr)}
+.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tb tr,.tb th,.tb td{display:block}.tb tr{border-top:2px solid var(--ink);padding:14px 0 18px}.tb tbody th,.tb td{border:0;padding:3px 0}.tb td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
+@media print{.toc{display:none}.lg{display:block}}
+.txt a[href^="https://wa.me"]{white-space:nowrap}

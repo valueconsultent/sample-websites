@@ -58,10 +58,14 @@ The businesses in the numbered folders, `ember-and-rice`, `wren-and-coil` and `b
 
 They appear in `index.html`, `guides/index.html`, `404.html` and the pages in `work/`. Search for `Value Consult`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
 
+## Legal pages
+
+`privacy/`, `cookies/`, `terms/` and `refunds/` share `site/legal.css` and describe what the site really does. Update them, and the date at the top, before adding analytics, a new form, an embed, a payment method or anything that saves data in the browser. When the privacy notice changes, also change `NOTICE` in `brief/brief.js`.
+
 ## Publishing
 
 The live site is published from the `gh-pages` branch. When a page is added or removed, update `sitemap.xml`.
 
 ## Shared design
 
-The front page, `guides`, `work` and `404.html` share `site/site.css` and `site/site.js`. `work/` holds the project pages for the real projects and the three featured samples, styled by `site/project.css`. The Familjen Grotesk font is served from `site/fonts` under the SIL Open Font License. When the front page changes, retake `previews/share.jpg` (1200 by 630), the picture shown when the link is shared.
+The front page, `guides`, `work` and `404.html` share `site/site.css` and `site/site.js`. `work/` holds the project pages for the real projects and the three featured samples, styled by `site/project.css`. The Familjen Grotesk font is served from `site/fonts` under the SIL Open Font License. The fonts used by the samples are in `fonts/`, with their licences in `fonts/OFL.txt`. Do not link to Google Fonts from a page here, because it sends visitors' IP addresses to Google. When the front page changes, retake `previews/share.jpg` (1200 by 630), the picture shown when the link is shared.

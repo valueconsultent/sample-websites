@@ -12,6 +12,8 @@ const $ = id => document.getElementById(id);
 const form = $('form');
 const idOf = q => 'q-' + q.name;       // keeps question names apart from the page's own ids
 const KEY = 'brief-' + ID;
+const KEEP_DAYS = 30;                     // unfinished answers are forgotten after this
+const NOTICE = '1 January 2027';           // date of the privacy notice people agree to
 const FILES_KEY = KEY + '-files';        // set while files are on their way
 const chosen = {};                       // files picked so far, by question name
 
@@ -39,7 +41,7 @@ function draw(q) {
   }
   if (q.pick) {
     const chips = q.pick.map(text => el('label', {}, el('input', { type: q.one ? 'radio' : 'checkbox', name: q.name, value: text }), text));
-    return el('fieldset', { className: 'q' }, el('legend', {}, ...heading(q)), el('div', { className: 'chips' }, ...chips), err);
+    return el('fieldset', { className: 'q', 'aria-describedby': idOf(q) + '-e' }, el('legend', {}, ...heading(q)), el('div', { className: 'chips' }, ...chips), err);
   }
   const field = el(q.long ? 'textarea' : 'input', { id: idOf(q), name: q.name });
   if (!q.long) field.type = q.type || 'text';
@@ -66,18 +68,54 @@ const pages = STEPS.map(step => {
   return page;
 });
 
+/* ---------- permission, asked on the last step ---------- */
+const AGREE = [
+  ['use', 'Yes, use my answers and files to contact me and prepare my website. I understand they are sent through FormSubmit and read as the privacy notice explains.'],
+  ['share', 'Yes, I am allowed to share these files and any details about other people.'],
+];
+const agree = el('fieldset', { className: 'agree', id: 'agree', hidden: true }, el('legend', {}, 'Before you send'),
+  ...AGREE.map(([id, text]) => {
+    const box = el('input', { type: 'checkbox', id: 'ok-' + id });
+    box.setAttribute('aria-describedby', 'agree-e');
+    box.addEventListener('change', () => { if (agreed()) markAgree(''); });
+    return el('label', {}, box, el('span', {}, text));
+  }),
+  el('p', { className: 'hint' }, el('a', { href: '../../privacy/', target: '_blank' }, 'Read the privacy notice (opens in a new tab)'), '. You can change your mind later by emailing us.'),
+  el('p', { className: 'err', id: 'agree-e' }));
+$('terms').after(agree);
+const agreed = () => AGREE.every(([id]) => $('ok-' + id).checked);
+function markAgree(text) {
+  $('agree-e').textContent = text;
+  AGREE.forEach(([id]) => $('ok-' + id).setAttribute('aria-invalid', !!text && !$('ok-' + id).checked));
+}
+const PERMISSION = ['Permission', `Agreed to both statements. Privacy notice of ${NOTICE}.`];
+
 /* ---------- answers, kept on the client's phone until they are sent ---------- */
 const allFiles = () => Object.values(chosen).flat();
 const answer = q => q.files ? chosen[q.name].map(f => f.name).join(', ') : new FormData(form).getAll(q.name).map(v => v.trim()).filter(Boolean).join(q.pick ? ', ' : ' ');
 function save() {
   const data = {};
   QUESTIONS.filter(q => !q.files).forEach(q => { data[q.name] = new FormData(form).getAll(q.name); });
-  try { localStorage.setItem(KEY, JSON.stringify({ at, data })); $('saved').hidden = false; } catch { /* private browsing: nothing is kept */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ at, data, when: Date.now() })); } catch { /* private browsing: nothing is kept */ }
 }
+function forget() { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } }
+// The note is shown from the start, with a way to remove the answers at once.
+const wipe = el('button', { type: 'button' }, 'Clear my answers');
+let sure = false;
+wipe.addEventListener('click', () => {
+  if (!sure) { sure = true; wipe.textContent = 'Press again to clear everything'; return; }
+  forget(); form.reset(); QUESTIONS.filter(q => q.files).forEach(q => { chosen[q.name] = []; list(q); });
+  QUESTIONS.forEach(q => mark(q, '')); markAgree(''); sure = false; wipe.textContent = 'Clear my answers'; show(0);
+});
+wipe.addEventListener('blur', () => { sure = false; wipe.textContent = 'Clear my answers'; });
+$('saved').replaceChildren(`What you type is saved on this device for up to ${KEEP_DAYS} days, so you can stop and come back. It reaches us only when you press Send my answers. Attached files are not saved. `, wipe);
+$('saved').hidden = false;
+$('saved').after(el('p', { className: 'small' }, el('a', { href: '../../privacy/', target: '_blank' }, 'Privacy notice (new tab)'), ' · ', el('a', { href: '../../terms/', target: '_blank' }, 'Terms (new tab)')));
 function restore() {
   let kept;
   try { kept = JSON.parse(localStorage.getItem(KEY)); } catch { return 0; }
   if (!kept || !kept.data) return 0;
+  if (Date.now() - (kept.when || Date.now()) > KEEP_DAYS * 864e5) { forget(); return 0; }
   QUESTIONS.filter(q => !q.files).forEach(q => {
     const values = kept.data[q.name] || [];
     if (q.pick) form.querySelectorAll(`[name="${q.name}"]`).forEach(box => { box.checked = values.includes(box.value); });
@@ -95,7 +133,7 @@ function show(n, move = true) {
   $('where').textContent = `Step ${n + 1} of ${STEPS.length}: ${STEPS[n].title}`;
   $('fill').style.width = `${(n + 1) / STEPS.length * 100}%`;
   $('back').hidden = n === 0;
-  $('terms').hidden = !last;
+  $('terms').hidden = agree.hidden = !last;
   $('next').textContent = last ? 'Send my answers' : 'Next';
   if (move) { const h = pages[n].querySelector('h2'); h.focus({ preventScroll: true }); h.scrollIntoView(); }
 }
@@ -121,12 +159,13 @@ function check(n) {
 
 /* ---------- sending ---------- */
 const SKIPPED = 'Not answered';
-const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toUpperCase() + '\n' + s.questions.map(q => `${q.short}: ${answer(q) || SKIPPED}`).join('\n')).join('\n\n');
+const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toUpperCase() + '\n' + s.questions.map(q => `${q.short}: ${answer(q) || SKIPPED}`).join('\n')).join('\n\n') + `\n\n${PERMISSION.join(': ')}`;
 let reason = '';                           // why the last try failed, shown so it can be fixed
 async function send() {
   const business = answer({ name: 'business' });
   const mail = { _subject: `Website brief: ${business} (${CLIENT})`, _template: 'box', _replyto: answer({ name: 'email' }) };
   QUESTIONS.forEach(q => { mail[q.short] = answer(q) || SKIPPED; });
+  mail[PERMISSION[0]] = PERMISSION[1];
   if (allFiles().length) mail['Files'] = 'The attached files come in a second email.';
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
   try {
@@ -159,7 +198,7 @@ function end(id) {
   scrollTo(0, 0);
 }
 function finish(sent) {
-  if (sent) { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } end('done'); return; }
+  if (sent) { forget(); end('done'); return; }
   const text = asText(), link = encodeURIComponent(text);
   $('copyText').value = text;
   // Very long links are cut off by some phones, so long briefs are pasted instead.
@@ -177,12 +216,17 @@ form.addEventListener('submit', async e => {
   // Someone may have reopened a half-finished form, so look at every step again.
   const bad = STEPS.findIndex(s => s.questions.some(problem));
   if (bad >= 0) { show(bad); check(bad); return; }
+  if (!agreed()) {
+    markAgree('Please tick both boxes so we can use what you send.');
+    AGREE.map(([id]) => $('ok-' + id)).find(x => !x.checked).focus();
+    return;
+  }
   if ($('website2').value) return;         // only automated spam fills the hidden box
   $('next').disabled = $('back').disabled = true;
   $('next').textContent = 'Sending…';
   const sent = await send();
   if (sent && allFiles().length) {
-    try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ }
+    forget();
     $('next').textContent = 'Sending your files…';
     try { sendFiles(); } catch { end('files'); }
     return;
@@ -216,6 +260,7 @@ function fillTest() {
     if (q.pick) form.querySelector(`[name="${q.name}"]`).checked = true;
     else $(idOf(q)).value = q.type === 'email' ? INBOX : 'TEST, please ignore';
   });
+  AGREE.forEach(([id]) => { $('ok-' + id).checked = true; });
   show(STEPS.length - 1, false);
 }
 if (!arrive()) new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
