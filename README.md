@@ -1,4 +1,4 @@
-# Website design samples by Value Consultant Enterprise
+# Website design samples by Value Consult Enterprise
 
 Real projects first, then one working example for each of 17 roles. See them all at **https://valueconsultent.github.io/sample-websites/**
 
@@ -56,7 +56,7 @@ The businesses in the numbered folders, `ember-and-rice`, `wren-and-coil` and `b
 
 ## Changing the name or contact details
 
-They appear in `index.html`, `guides/index.html`, `404.html` and the pages in `work/`. Search for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
+They appear in `index.html`, `guides/index.html`, `404.html` and the pages in `work/`. Search for `Value Consult`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
 
 ## Publishing
 
