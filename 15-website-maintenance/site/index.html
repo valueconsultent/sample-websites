@@ -74,6 +74,8 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100vw);max-width:non
 @media(max-width:760px){nav{display:none}.hero{min-height:660px}.hero>img{width:100%;height:68%;object-position:42% 50%;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}.lead{padding-top:300px}.lead p{font-size:18px;margin:18px 0 26px}.about .w,.visit{grid-template-columns:minmax(0,1fr)}.visit>img{height:340px;min-height:0}.grid{gap:30px 14px}.d h3,.r b{font-size:17px}.d p{font-size:15px}.pic .add{right:8px;bottom:8px}.feast .w{padding-top:220px;padding-bottom:18px}label{grid-column:span 3}label:nth-child(3){grid-column:1/-1}}
 @media(max-width:420px){.d .r{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* keeps clear of the host’s corner badge, when there is one */
+@media(max-width:900px){html:has(#nl-badge-frame) .bar{bottom:72px}}
 </style>
 </head>
 <body>
