@@ -14,15 +14,17 @@ Each question has a `name`, an `ask` (what the client reads) and a `short` (its 
 
 ## Where answers go
 
-Answers are emailed to the inbox set at the top of `brief.js` through [FormSubmit](https://formsubmit.co). The first time a form is sent, FormSubmit emails that inbox a link to confirm. Until it is pressed, clients see the "couldn't confirm" screen, which lets them send the same answers on WhatsApp.
+Answers go to [Netlify Forms](https://docs.netlify.com/manage/forms/setup/), as a form called `website-brief`. Its fields are listed in [`form.html`](form.html), which Netlify reads each time the site is published. Every client's brief uses the same form, so a new client needs no extra setup. In Netlify, form detection must be on, and the inbox must be added under Forms, Submission notifications.
 
 To check sending, open a form with `?test` at the end of its address and press Send my answers. If it fails, the screen shows the reason.
 
-If the forms move to a new web address, send a test from it, because FormSubmit may ask that inbox to confirm again.
+Answers go first. Attached files follow in a second submission of up to 10 files and 7.5 MB, because Netlify refuses more than 8 MB. If the files fail, the page asks for them on WhatsApp.
 
-Answers go first, in one email. Attached files follow in a second email, because FormSubmit only takes files from an ordinary form post. All files together must stay under 10 MB. If the client comes back before the files are confirmed, the page asks for them on WhatsApp.
+**Netlify sends no email for a form it marks as spam, and the client still sees "Thank you".** If a client says they sent a brief and nothing came, look in the spam list under Forms.
 
-FormSubmit's emails can land in spam, so check there. New clients will use [`google-apps-script/Code.gs`](google-apps-script/Code.gs) instead, which emails from our own Google account. The version of `brief.js` that uses it is in commit `be053d3`.
+Netlify keeps answers and files until someone deletes them there. Anyone who has a file's link may be able to open it. Save what you need, then delete the submission, within the times in the privacy notice.
+
+[`google-apps-script/Code.gs`](google-apps-script/Code.gs) is an unused spare that emails from our own Google account. The version of `brief.js` that uses it is in commit `be053d3`.
 
 Answers are never stored in this repository. The pages ask search engines not to list them, but anyone with the link can open them.
 
