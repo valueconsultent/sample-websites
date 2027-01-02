@@ -12,9 +12,7 @@
 <meta property="og:description" content="Drag the handle to compare an old garage website with its redesign, and see what changed.">
 <meta property="og:image" content="https://valueconsultent.github.io/sample-websites/previews/09.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="../fonts/barlow-condensed-barlow.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--yel:#f6b91a;--ink:#171a24;--soft:#5b6070;--line:#d9dce3}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +40,7 @@ footer .w{padding-block:28px;font-size:15px;color:var(--soft)}
 </style>
 </head>
 <body>
-<div class="note">Website redesign sample. The garage is made up. <a href="../">See all samples</a></div>
+<aside class="note" aria-label="About this sample">Website redesign sample. The garage is made up. <a href="../">See all samples</a></aside>
 <div class="hd"><div class="w"><h1>Same garage, new front door</h1><p>Drag the handle to see the old site and the new one. Then open either and use it.</p></div></div>
 <main class="w">
 <div class="cmp" id="cmp"><picture><source media="(max-width:640px)" srcset="img/shot-after-phone.jpg"><img class="new" src="img/shot-after.jpg" alt="The new website: a yellow opening screen with a clear headline and one button" width="1440" height="900"></picture><picture><source media="(max-width:640px)" srcset="img/shot-before-phone.jpg"><img class="old" src="img/shot-before.jpg" alt="The old website: small text, ten menu links and tiny pictures" width="1440" height="900"></picture><input id="r" type="range" min="0" max="100" value="50" aria-label="Show more of the old or the new website"><i></i></div>

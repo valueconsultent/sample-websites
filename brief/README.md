@@ -22,3 +22,7 @@ Answers go first, in one email. Attached files follow in a second email, because
 FormSubmit's emails can land in spam, so check there. New clients will use [`google-apps-script/Code.gs`](google-apps-script/Code.gs) instead, which emails from our own Google account. The version of `brief.js` that uses it is in commit `be053d3`.
 
 Answers are never stored in this repository. The pages ask search engines not to list them, but anyone with the link can open them.
+
+## Permission and privacy
+
+The last step asks for two ticks: to use the answers, and to confirm the client may share the files. The form cannot be sent without them, and the email records the agreement with the date of the privacy notice. Unfinished answers stay on the client's device for 30 days or until they press Clear my answers. Ask only for what the website needs, and leave the phone number optional.

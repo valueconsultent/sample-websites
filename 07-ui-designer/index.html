@@ -12,9 +12,7 @@
 <meta property="og:description" content="Screens, components and states for an app that finds quiet tables to work from.">
 <meta property="og:image" content="https://valueconsultent.github.io/sample-websites/previews/07.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../fonts/outfit.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--blue:#2438c9;--ink:#12142b;--pink:#ffd7de;--soft:#5d607a;--line:#e0e1ee;--mist:#f1f2fb}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +41,7 @@ h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.98}h1{font-size:clamp(
 .foot{position:absolute;inset:auto 0 0;padding:14px 18px 22px;background:var(--bg);border-top:1px solid var(--ln)}
 .meter{display:grid;grid-template-columns:5.2em 1fr;gap:9px 12px;align-items:center;margin:16px 0}.meter i{height:8px;border-radius:9px;background:var(--ln);overflow:hidden}.meter i::after{content:"";display:block;height:100%;width:var(--v);background:var(--ac);border-radius:9px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:14px 0 18px}.days span{padding:8px 0;border-radius:12px;font-weight:600}.days small{display:block;font-weight:400;color:var(--mu);font-size:13px}.days .on{background:var(--ac);color:var(--on)}.days .on small{color:inherit}
-.hrs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.hrs span{padding:12px 0;text-align:center;border-radius:12px;background:var(--card);font-weight:500}.hrs .on{background:var(--ac);color:var(--on)}.hrs .no{opacity:.4;text-decoration:line-through}
+.hrs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.hrs span{padding:12px 0;text-align:center;border-radius:12px;background:var(--card);font-weight:500}.hrs .on{background:var(--ac);color:var(--on)}.hrs .no{opacity:.72;text-decoration:line-through}
 .tk{background:var(--ac);color:var(--on);border-radius:22px;overflow:hidden;margin-top:18px}.tk img{height:148px}.tk>div{padding:18px}.tk dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1.5px dashed currentColor}.tk dt{font-size:13px;opacity:.85}.tk dd{font-weight:600;font-size:17px}
 /* system */
 .pad{padding-block:clamp(60px,8vw,120px)}main{background:var(--mist)}.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.sys{grid-column:span 6;background:#fff;border-radius:28px;padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column;gap:30px;overflow:hidden}.sys h2{font-size:28px;letter-spacing:-.035em;line-height:1.1}.sys>div:first-child>p{color:var(--soft);margin-top:8px;max-width:38ch}.sys>div:last-child{margin-top:auto}
@@ -59,7 +57,7 @@ footer .w{padding-block:32px;font-size:15px;color:var(--soft)}
 </style>
 </head>
 <body>
-<div class="note">UI design sample. Spare Table is a made-up app. <a href="../">See all samples</a></div>
+<aside class="note" aria-label="About this sample">UI design sample. Spare Table is a made-up app. <a href="../">See all samples</a></aside>
 <section class="hero" id="hero"><div class="w in"><h1>A quiet table, ten minutes away</h1><div><p>Spare Table is an app for people who work from cafes. These are its four main screens, in light and dark.</p><div class="seg" role="group" aria-label="Screen theme"><button aria-pressed="true" data-m="">Light</button><button aria-pressed="false" data-m="dark">Dark</button></div></div></div>
 <div class="phones" tabindex="0" aria-label="App screens">
 <div class="ph"><div class="st"><span>9:41</span><span>82%</span></div><div class="pd"><h2>Where to today?</h2><div class="fld"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg><span class="mu">Area or cafe name</span></div><div class="pills"><span class="pill on">Quiet</span><span class="pill">Fast wifi</span><span class="pill">Sockets</span><span class="pill">Late</span></div><div class="sp"><img src="img/s1.jpg" alt="A bright cafe with plants and pendant lamps" width="1000" height="667"><div><span>Copper &amp; Fern</span><span>4 free</span></div><span class="mu">8 min walk, open until 8</span></div><div class="sp"><img src="img/s4.jpg" alt="A large studio with bulbs and a patterned rug" width="1000" height="667" loading="lazy"><div><span>The Drawing Office</span><span>11 free</span></div><span class="mu">12 min walk, open until 10</span></div></div></div>
