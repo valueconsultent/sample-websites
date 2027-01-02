@@ -1,9 +1,9 @@
 // Shared by every client brief. Each client's page sets window.BRIEF (see README.md in this folder).
-// Answers go to the inbox below through FormSubmit, which must be confirmed once from that inbox.
+// Answers go to Netlify Forms, which emails them to the inbox below. The fields are listed in form.html.
 const INBOX = 'valueconsultent@gmail.com';
-const SEND_URL = 'https://formsubmit.co/ajax/' + INBOX;
-const FILES_URL = 'https://formsubmit.co/' + INBOX;    // FormSubmit takes files only from an ordinary form post
-const MAX_MB = 9.5;                                    // FormSubmit refuses more than 10 MB in one form
+const FORM = 'website-brief';
+const MAX_MB = 7.5;                                    // Netlify refuses more than 8 MB in one go
+const MAX_FILES = 10;                                  // as many as form.html has room for
 const WHATSAPP = '2349012997214';
 
 const { id: ID, client: CLIENT, steps: STEPS } = window.BRIEF;
@@ -13,8 +13,7 @@ const form = $('form');
 const idOf = q => 'q-' + q.name;       // keeps question names apart from the page's own ids
 const KEY = 'brief-' + ID;
 const KEEP_DAYS = 30;                     // unfinished answers are forgotten after this
-const NOTICE = '2 January 2027';           // date of the privacy notice people agree to
-const FILES_KEY = KEY + '-files';        // set while files are on their way
+const NOTICE = '2 January 2027, second version';           // date of the privacy notice people agree to
 const chosen = {};                       // files picked so far, by question name
 
 /* ---------- drawing the questions ---------- */
@@ -70,7 +69,7 @@ const pages = STEPS.map(step => {
 
 /* ---------- permission, asked on the last step ---------- */
 const AGREE = [
-  ['use', 'Yes, use my answers and files to contact me and prepare my website. I understand they are sent through FormSubmit and read as the privacy notice explains.'],
+  ['use', 'Yes, use my answers and files to contact me and prepare my website. I understand they are sent through Netlify, which hosts this website, and read as the privacy notice explains.'],
   ['share', 'Yes, I am allowed to share these files and any details about other people.'],
 ];
 const agree = el('fieldset', { className: 'agree', id: 'agree', hidden: true }, el('legend', {}, 'Before you send'),
@@ -139,6 +138,7 @@ function show(n, move = true) {
 }
 function problem(q) {
   if (q.files) {
+    if (chosen[q.name].length && allFiles().length > MAX_FILES) return `You can attach up to ${MAX_FILES} files. Please remove some and send them on WhatsApp instead.`;
     const mb = allFiles().reduce((sum, f) => sum + f.size, 0) / 1e6;
     return chosen[q.name].length && mb > MAX_MB ? `Your files add up to ${mb.toFixed(1)} MB, and the limit is ${MAX_MB} MB. Please remove some and send them on WhatsApp instead.` : '';
   }
@@ -161,35 +161,24 @@ function check(n) {
 const SKIPPED = 'Not answered';
 const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toUpperCase() + '\n' + s.questions.map(q => `${q.short}: ${answer(q) || SKIPPED}`).join('\n')).join('\n\n') + `\n\n${PERMISSION.join(': ')}`;
 let reason = '';                           // why the last try failed, shown so it can be fixed
-async function send() {
-  const business = answer({ name: 'business' });
-  const mail = { _subject: `Website brief: ${business} (${CLIENT})`, _template: 'box', _replyto: answer({ name: 'email' }) };
-  QUESTIONS.forEach(q => { mail[q.short] = answer(q) || SKIPPED; });
-  mail[PERMISSION[0]] = PERMISSION[1];
-  if (allFiles().length) mail['Files'] = 'The attached files come in a second email.';
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
+// Netlify answers 200 when it has stored a form, and 404 when it does not know the form.
+async function post(body, seconds) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), seconds * 1000);
   try {
-    const r = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail), signal: stop.signal });
-    const said = await r.json();
-    if (r.ok && String(said.success) === 'true') return true;
-    reason = said.message || `FormSubmit answered with error ${r.status}.`;
-  } catch (e) { reason = e.name === 'AbortError' ? 'FormSubmit took too long to answer.' : 'This device could not reach FormSubmit.'; } finally { clearTimeout(timer); }
+    const r = await fetch('/', { method: 'POST', body, signal: stop.signal });
+    if (r.ok) return true;
+    reason = r.status === 404 ? 'The form is not switched on at this address.' : `The website answered with error ${r.status}.`;
+  } catch (e) { reason = e.name === 'AbortError' ? 'Sending took too long.' : 'This device could not reach the website.'; } finally { clearTimeout(timer); }
   return false;
 }
+const about = (what, answers) => ({ 'form-name': FORM, subject: `${what}: ${answer({ name: 'business' })} (${CLIENT})`, client: CLIENT, business: answer({ name: 'business' }), email: answer({ name: 'email' }), answers, permission: PERMISSION[1], website2: '' });
+// Answers go first and alone, so a slow upload can never lose them.
+const send = () => post(new URLSearchParams(about('Website brief', asText() + (allFiles().length ? '\n\nThe attached files come in a second email.' : ''))), 30);
 function sendFiles() {
-  const business = answer({ name: 'business' }), email = answer({ name: 'email' });
-  const post = el('form', { method: 'POST', action: FILES_URL, enctype: 'multipart/form-data', hidden: true });
-  const say = { _subject: `Files for website brief: ${business} (${CLIENT})`, _template: 'box', _captcha: 'false', _replyto: email, _next: location.origin + location.pathname + '?sent', 'Business name': business, Email: email };
-  for (const [name, value] of Object.entries(say)) post.append(el('input', { type: 'hidden', name, value }));
-  QUESTIONS.filter(q => q.files).forEach(q => chosen[q.name].forEach((file, i) => {
-    const input = el('input', { type: 'file', name: `${q.name}-${i + 1}` }), one = new DataTransfer();
-    one.items.add(file);
-    input.files = one.files;
-    post.append(input);
-  }));
-  try { sessionStorage.setItem(FILES_KEY, '1'); } catch { /* then a failed upload cannot be noticed */ }
-  document.body.append(post);
-  post.submit();                           // leaves this page; FormSubmit returns to ?sent
+  const body = new FormData();
+  for (const [name, value] of Object.entries(about('Files for website brief', 'Files for the brief sent just before this.'))) body.append(name, value);
+  allFiles().forEach((file, i) => body.append(`file${i + 1}`, file));
+  return post(body, 90);
 }
 function end(id) {
   form.hidden = $('bar').hidden = true;
@@ -226,9 +215,10 @@ form.addEventListener('submit', async e => {
   $('next').textContent = 'Sending…';
   const sent = await send();
   if (sent && allFiles().length) {
-    forget();
     $('next').textContent = 'Sending your files…';
-    try { sendFiles(); } catch { end('files'); }
+    const arrived = await sendFiles();
+    forget();
+    end(arrived ? 'done' : 'files');
     return;
   }
   $('next').disabled = $('back').disabled = false;
@@ -247,21 +237,13 @@ $('copy').addEventListener('click', async () => {
 });
 
 /* ---------- opening the page ---------- */
-function arrive() {
-  let waiting = false;
-  try { waiting = !!sessionStorage.getItem(FILES_KEY); sessionStorage.removeItem(FILES_KEY); } catch { /* nothing was kept */ }
-  if (new URLSearchParams(location.search).has('sent')) { history.replaceState(null, '', location.pathname); end('done'); return true; }
-  if (waiting) { end('files'); return true; }   // came back before FormSubmit confirmed the files
-  return false;
-}
 // Adding ?test to the address fills in the form, so the owner can check sending with one press.
 function fillTest() {
   QUESTIONS.filter(q => q.need).forEach(q => {
     if (q.pick) form.querySelector(`[name="${q.name}"]`).checked = true;
-    else $(idOf(q)).value = q.type === 'email' ? INBOX : 'TEST, please ignore';
+    else $(idOf(q)).value = q.type === 'email' ? INBOX : 'This is a test of the brief form, so please ignore it.';
   });
   AGREE.forEach(([id]) => { $('ok-' + id).checked = true; });
   show(STEPS.length - 1, false);
 }
-if (!arrive()) new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
-window.addEventListener('pageshow', e => { if (e.persisted) arrive(); });
+new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
