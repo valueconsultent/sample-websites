@@ -13,7 +13,7 @@ const form = $('form');
 const idOf = q => 'q-' + q.name;       // keeps question names apart from the page's own ids
 const KEY = 'brief-' + ID;
 const KEEP_DAYS = 30;                     // unfinished answers are forgotten after this
-const NOTICE = '1 January 2027';           // date of the privacy notice people agree to
+const NOTICE = '2 January 2027';           // date of the privacy notice people agree to
 const FILES_KEY = KEY + '-files';        // set while files are on their way
 const chosen = {};                       // files picked so far, by question name
 

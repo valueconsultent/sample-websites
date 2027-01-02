@@ -52,7 +52,7 @@ The Netflix dashboard and report are our own analysis and are not affiliated wit
 
 ## About the samples
 
-The businesses in the numbered folders, `ember-and-rice`, `wren-and-coil` and `brightnail` are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
+The businesses in the numbered folders, `ember-and-rice`, `wren-and-coil` and `brightnail` are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder. `PHOTO-LICENCES.md` records the licence check.
 
 ## Changing the name or contact details
 

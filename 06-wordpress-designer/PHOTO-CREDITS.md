@@ -7,5 +7,5 @@ https://www.pexels.com/license/ and https://unsplash.com/license
 - theme/assets/images/frenchie.jpg: Unsplash, https://images.unsplash.com/photo-1630438994394-3deff7a591bf
 - theme/assets/images/kitten.jpg: Unsplash, https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5
 - theme/assets/images/cat.jpg: Unsplash, https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def
-- theme/assets/images/shepherd.jpg: Pexels, https://www.pexels.com/photo/6235114/
+- theme/assets/images/exam.jpg: Pexels, https://www.pexels.com/photo/a-doctor-checking-the-dog-7470634/
 - theme/assets/images/weim.jpg: Unsplash, https://images.unsplash.com/photo-1647179924662-13b7bc73a886
