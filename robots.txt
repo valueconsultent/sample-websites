@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://valueconsultenterprise.netlify.app/sitemap.xml
