@@ -24,7 +24,7 @@ window.BRIEF = {
      "name": "phone",
      "short": "Phone or WhatsApp",
      "ask": "Your phone or WhatsApp number",
-     "need": true,
+     "hint": "Only if you would like us to call or message you.",
      "type": "tel",
      "auto": "tel"
     },

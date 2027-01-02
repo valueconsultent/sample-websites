@@ -12,9 +12,7 @@
 <meta property="og:description" content="Three email templates for a florist: a welcome, an order confirmation and a seasonal offer.">
 <meta property="og:image" content="https://valueconsultent.github.io/sample-websites/previews/14.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="../fonts/dm-serif-display-dm-sans.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--leaf:#1f4a33;--pink:#f3b8c8;--ink:#26201f;--soft:#6a5a5d}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +37,7 @@ footer{background:#fff}footer .w{padding-block:28px;font-size:15px;color:var(--s
 </style>
 </head>
 <body>
-<div class="note">Email template sample. Posy Lane is a made-up florist. <a href="../">See all samples</a></div>
+<aside class="note" aria-label="About this sample">Email template sample. Posy Lane is a made-up florist. <a href="../">See all samples</a></aside>
 <div class="w hd"><h1>Emails worth opening twice</h1><p>Three templates a florist would send every week. Pick one, then switch between computer and phone.</p></div>
 <main class="w view"><div><div class="pick" role="group" aria-label="Choose an email"><button aria-pressed="true" data-e="spring-offer"><b>Seasonal offer</b>Four products and one clear button</button><button aria-pressed="false" data-e="order"><b>Order confirmation</b>Answers when, where and how much</button><button aria-pressed="false" data-e="welcome"><b>Welcome</b>A first discount and something useful</button></div><div class="sz" role="group" aria-label="Screen size"><button aria-pressed="true" data-s="">Computer</button><button aria-pressed="false" data-s="sm">Phone</button></div></div>
 <div class="box" id="box"><dl><div><dt>From</dt><dd>Posy Lane</dd></div><div><dt>Subject</dt><dd id="sub"></dd></div></dl><iframe id="f" src="emails/spring-offer.html" title="Email preview"></iframe></div></main>

@@ -24,7 +24,7 @@ window.BRIEF = {
      "name": "phone",
      "short": "Phone or WhatsApp",
      "ask": "Your phone or WhatsApp number",
-     "need": true,
+     "hint": "Only if you would like us to call or message you.",
      "type": "tel",
      "auto": "tel"
     },
@@ -243,7 +243,7 @@ window.BRIEF = {
      "short": "Team members to show",
      "ask": "Who should appear on the team page?",
      "long": true,
-     "hint": "Name, role and qualifications for each person, or write none."
+     "hint": "Name, role and qualifications for each person, or write none. Include only people who have agreed to appear."
     },
     {
      "name": "proof",

@@ -5,7 +5,7 @@ window.BRIEF = {
     { title: 'Your business', questions: [
       { name: 'business', short: 'Business name', ask: 'What is your business name?', need: true, auto: 'organization', hint: 'Write it exactly as it should appear on the website.' },
       { name: 'person', short: 'Contact person and role', ask: 'Your name and role', need: true, auto: 'name' },
-      { name: 'phone', short: 'Phone', ask: 'Your phone number', need: true, type: 'tel', auto: 'tel' },
+      { name: 'phone', short: 'Phone', ask: 'Your phone number', type: 'tel', auto: 'tel', hint: 'Only if you would like us to call or message you.' },
       { name: 'email', short: 'Email', ask: 'Your email address', need: true, type: 'email', auto: 'email' },
       { name: 'where', short: 'Car lot address and opening hours', ask: 'Where is your car lot, and when is it open?', need: true, long: true, hint: 'Include any other branch, and a landmark that helps people find you.' },
       { name: 'story', short: 'About the business', ask: 'How long have you been in business, and what are you known for?', long: true },

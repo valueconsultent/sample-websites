@@ -38,7 +38,7 @@
 <!-- /wp:column --><!-- wp:column {"width":"25%"} -->
 <div class="wp-block-column" style="flex-basis:25%">
 <!-- wp:image {"className":"pp-tile"} -->
-<figure class="wp-block-image pp-tile"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/shepherd.jpg' ) ); ?>" alt="A vet looking after a German shepherd in a clinic"/></figure>
+<figure class="wp-block-image pp-tile"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/exam.jpg' ) ); ?>" alt="A vet checking a golden dog’s ears beside a window"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Older pets and longer problems</h3>
