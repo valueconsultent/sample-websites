@@ -1,0 +1,30 @@
+# The site is plain files, so there is nothing to build.
+[build]
+  publish = "."
+  command = ""
+
+# Links that still carry the old GitHub folder name.
+[[redirects]]
+  from = "/sample-websites/*"
+  to = "/:splat"
+  status = 301
+
+# Keep fonts and pictures on the visitor's device, to save data and credits.
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
