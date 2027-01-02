@@ -37,6 +37,8 @@ h1,h2,.logo{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;let
 .find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}.find dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.find dd{font-weight:700}.find p{margin:18px 0 26px;font-size:20px;max-width:36ch}
 footer .w{padding-block:30px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
 @media(max-width:820px){nav{display:none}.g,.how .w,.find,#jobs{grid-template-columns:minmax(0,1fr)}.g img{order:-1;height:300px}.how img{height:240px}header .btn{min-height:46px;padding:0 18px;font-size:17px}}
+/* keeps clear of the host’s corner badge, when there is one */
+html:has(#nl-badge-frame) .tot{padding-bottom:72px}
 </style>
 </head>
 <body>
